@@ -108,7 +108,8 @@ di1s
 #### Notes
 
 - The list of questions in the mapping doesn't have to have the same ordering as the list of questions. However, all the question ids must be present in the mapping! In addition, it won't tolerate question ids that weren't there initially.
-- Comments can be inserted into the mapping using `#`. Our parsing will simply ignore that. As in the example, comments can only be added in their own lines.
+- The order of the answer mapping must match the order of the answers in the question file. 
+- Comments can be inserted into the mapping using `#`. Our parsing will simply ignore that. As in the example, comments can only be added on their own lines. 
 - We will actually build a tool to generate mappings, as this process can be tedious. 
 
 ### Interacting with the Classifier: Tools Design
