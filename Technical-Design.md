@@ -84,7 +84,6 @@ How old are you?
 di1s
 Do you like cake?
 yes, no
-...
 ```
 
 #### Mappings
@@ -104,9 +103,7 @@ An example of the mapping for the previous set of question `q-314.txt` is the fo
 # using ONE_HOT! <- comments like this are allowed, but only on their own line.
 di1s
 0,1;1,0
-...
 ```
-
 
 #### Notes
 
@@ -114,7 +111,6 @@ di1s
 - Comments can be inserted into the mapping using `#`. Our parsing will simply ignore that. As in the example, comments can only be added in their own lines.
 - We will actually build a tool to generate mappings, as this process can be tedious. 
 
-_Coming Soon_
 
 # Other Needs
 
