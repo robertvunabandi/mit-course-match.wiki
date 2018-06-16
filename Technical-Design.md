@@ -58,7 +58,7 @@ _Coming Soon_
 
 _Coming Soon_
 
-### Interacting with the Classifier
+### Interacting with the Classifier: Converting Questions to Numbers
 
 **Purpose:** This section focuses in greater detail on how our backend builds up the classifier.
 
@@ -111,6 +111,9 @@ di1s
 - Comments can be inserted into the mapping using `#`. Our parsing will simply ignore that. As in the example, comments can only be added in their own lines.
 - We will actually build a tool to generate mappings, as this process can be tedious. 
 
+### Interacting with the Classifier: Tools Design
+
+_Coming Soon_
 
 # Other Needs
 
