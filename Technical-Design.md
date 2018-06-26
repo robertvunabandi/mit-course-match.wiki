@@ -104,12 +104,31 @@ An example of the mapping for the previous set of question `q-314.txt` is the fo
 di1s
 0,1;1,0
 ```
+#### Data
+The data collected will, of course, be in relation to the mapping. This data assumes to contain the course as well. The format of the data will be the following. 
+
+Since we need multiple data for one question set, the data for that question set will be stored in a folder named:
+```
+d-{question_set_id}
+```
+which will live inside the `data` directory. Inside the directory, each data `.txt` file will be named 
+```
+d-{question_set_id}-{data_id}.txt
+```
+where `data_id` is a 6 character alphanumeric string. This string can accommodate for `2,176,782,336` data points, which is way beyond what we expect to ever record. However, this means that whenever we generate a new id, the chances of collusion are extremely small. Although this data lives under the `question_set_id` data folder, we still want to include this `question_set_id` in the file name of the data because it clearly ties the data to a specific question set. 
+
+The content of each data file will have, in its very first line, a string representing the course. Then, every subsequent line will be the following:
+```
+[string] question_id
+[string] answer
+```
+where the answer is the actual, textual string answer that the user responded to when the data was generated. This allows us to detach the data from the mapping used.
 
 #### Notes
 
 - The list of questions in the mapping doesn't have to have the same ordering as the list of questions. However, all the question ids must be present in the mapping! In addition, it won't tolerate question ids that weren't there initially.
 - The order of the answer mapping must match the order of the answers in the question file. 
-- Comments can be inserted into the mapping using `#`. Our parsing will simply ignore that. As in the example, comments can only be added on their own lines. 
+- Comments can be inserted into the mapping using `#`. Our parsing will simply ignore that. As in the example, comments can only be added to their own lines. 
 - We will actually build a tool to generate mappings, as this process can be tedious. 
 
 ### Interacting with the Classifier: Tools Design
