@@ -4,7 +4,7 @@ We will be storing our data using MySQL. To do so, we explicitly define the tabl
 
 For each table, we will describe what it's used for, show its structure, and give its MySQL description. 
 
-## Questions
+## `Questions`
 
 ### Usage
 
@@ -20,7 +20,7 @@ This is a table that will store all of our questions.
 | Field | Type | Null | Key | Default | Extra |
 |:---|:---|:---|:---|:---|:---|
 
-## AnswerChoices
+## `AnswerChoices`
 
 ### Usage
 
@@ -37,7 +37,7 @@ This is a table that will store the answers to various questions. So, the same q
 | Field | Type | Null | Key | Default | Extra |
 |:---|:---|:---|:---|:---|:---|
 
-## QuestionSets
+## `QuestionSets`
 
 ### Usage: TODO
 
@@ -51,7 +51,7 @@ This is a table that will store the answers to various questions. So, the same q
 | Field | Type | Null | Key | Default | Extra |
 |:---|:---|:---|:---|:---|:---|
 
-## QuestionMappings
+## `QuestionMappings`
 
 ### Usage: TODO
 
@@ -67,7 +67,7 @@ This is a table that will store the answers to various questions. So, the same q
 | Field | Type | Null | Key | Default | Extra |
 |:---|:---|:---|:---|:---|:---|
 
-## MappingSets
+## `MappingSets`
 
 ### Usage: TODO
 
@@ -82,7 +82,7 @@ This is a table that will store the answers to various questions. So, the same q
 | Field | Type | Null | Key | Default | Extra |
 |:---|:---|:---|:---|:---|:---|
 
-## AnswerMappings
+## `AnswerMappings`
 
 ### Usage
 
