@@ -1,5 +1,13 @@
 # MITCourseMatch
 
-The main scenario behind this project is that a person goes to the MITCourseMatch (MCM) websites and answers a set of questions. Then, in the end, MCM outputs a ranking of courses that this person fits best. We use a classifier model in order to predict which courses math based on the answers to the questions. 
+MITCourseMatch is a web application that helps students identify which majors fits them best by answering a set of questions. Here's how it works:
 
-Please take a look at our [design section](https://github.com/robertvunabandi/mit-course-match/wiki/Technical-Design) to understand how this works.
+- Visit our website at <insert-url-here>
+- Take the test and answer all the questions
+- Get a prediction of which classes fits you best
+
+Here are the main purposes of this wiki:
+
+- Properly analyze and explain how this works in the background (i.e. technical explanation).
+
+Please use our sidebar for navigation.
