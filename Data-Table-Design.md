@@ -45,6 +45,7 @@ This is a table that will store the answers to various questions. So, the same q
 ### Structure
 
 - **QuestionSetID:** Unique id for this row
+- **QuestionSetName:** (Optional) Name of this question set
 
 ### MySQL Description: TODO AFTER TABLE CREATION
 
@@ -53,8 +54,9 @@ This is a table that will store the answers to various questions. So, the same q
 
 ## `QuestionMappings`
 
-### Usage: TODO
+### Usage
 
+This is what determines what questions are in a question set. 
 
 ### Structure
 
@@ -69,13 +71,15 @@ This is a table that will store the answers to various questions. So, the same q
 
 ## `MappingSets`
 
-### Usage: TODO
+### Usage
 
+The power of this project is that we can define a specific mapping for an answer. However, we need to tie a set of answer choice mappings to a given question set. So, starting off here, we map question set ids to a mapping set id. 
 
 ### Structure
 
 - **MappingSetID:** Unique id for this row
 - **QuestionSetID:** `QuestionSetID` coming from `QuestionSets`
+- **MappingSetName:** (Optional) name of this mapping
 
 ### MySQL Description: TODO AFTER TABLE CREATION
 
@@ -90,11 +94,61 @@ This is a table that is used to map a given answer to a given vector. The criter
 
 ### Structure
 
-- **AnswerMappingID:** Unique id for this row
-- **QuestionSetID:** `QuestionSetID` coming from `QuestionSets`
 - **MappingSetID:** `MappingSetID` coming from `MappingSets`
+- **QuestionSetID:** `QuestionSetID` coming from `QuestionSets`
 - **AnswerChoiceID:** `AnswerChoiceID` coming from `AnswerChoices`
-- **Vector:** Actual vector map for this choice
+- **Vector:** Actual vector map for this choice. This is a a list of numbers. For example, a mapping of the vector `[[1 2 0]]` will be stored as the string `"1,2,0"`. 
+
+### MySQL Description: TODO AFTER TABLE CREATION
+
+| Field | Type | Null | Key | Default | Extra |
+|:---|:---|:---|:---|:---|:---|
+
+## `Courses`
+
+### Usage
+
+This is a read only table for MIT courses. This table will contain about `20something` rows, each of which is an MIT course.
+
+### Structure
+
+- **CourseNumber:** The official MIT course number
+- **CourseName:** The official name of the MIT course
+
+### MySQL Description: TODO AFTER TABLE CREATION
+
+| Field | Type | Null | Key | Default | Extra |
+|:---|:---|:---|:---|:---|:---|
+
+## `Responses`
+
+### Usage
+
+This is a table indicating a given response instance. It doesn't contain the responses themselves, but it contains quick details about the response. 
+
+### Structure
+
+- **ResponseID:** Unique id for this row
+- **QuestionSetID:** `QuestionSetID` coming from `QuestionSets`
+- **TimeCreated:** Time of when this response was stored in the database
+- **CourseNumber:** (Optional) this is the label for this response. When a response is labeled, we can use it to make our model better. 
+
+### MySQL Description: TODO AFTER TABLE CREATION
+
+| Field | Type | Null | Key | Default | Extra |
+|:---|:---|:---|:---|:---|:---|
+
+## `ResponseMappings`
+
+### Usage
+
+This is the table that shows the choices that were answered for given responses.
+
+### Structure
+
+- **ResponseID:** `ResponseID` coming from `Responses`
+- **QuestionID:** `QuestionID` coming from `Questions`
+- **AnswerChoiceID:** `AnswerChoiceID` coming from `AnswerChoices`. This choice better have the same `QuestionID` in its table as in this row.
 
 ### MySQL Description: TODO AFTER TABLE CREATION
 
