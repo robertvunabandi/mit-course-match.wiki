@@ -12,13 +12,21 @@ This is a table that will store all of our questions.
 
 ### Structure
 
-- **QuestionID:** Unique integer id for this row
+- **qid:** Unique integer id for this row
 - **Question:** String representing the question
 
-### MySQL Description: TODO AFTER TABLE CREATION
+### MySQL Description
 
 | Field | Type | Null | Key | Default | Extra |
 |:---|:---|:---|:---|:---|:---|
+| `qid` | bigint(20) unsigned | NO | PRI | NULL | auto_increment |
+| `question` | text | YES  | | NULL    | | |
+
+### Insert Query
+
+```sql
+INSERT INTO Questions (question) VALUES ('{question_string}');
+```
 
 ## `AnswerChoices`
 
@@ -28,29 +36,47 @@ This is a table that will store the answers to various questions. So, the same q
 
 ### Structure
 
-- **AnswerChoiceID:** Unique id for this choice
-- **QuestionID:** `QuestionID` from `Questions`
-- **Choice:** String representing the choice
+- **aid:** Unique id for this choice
+- **qid:** `qid` from `Questions`
+- **choice:** String representing the choice
 
-### MySQL Description: TODO AFTER TABLE CREATION
+### MySQL Description
 
 | Field | Type | Null | Key | Default | Extra |
 |:---|:---|:---|:---|:---|:---|
+| `aid` | bigint(20) unsigned | NO | PRI | NULL | auto_increment |
+| `qid` | bigint(20) unsigned | NO | | NULL | |
+| `choice` | text | YES | | NULL | | |
+
+### Insert Query
+
+```sql
+INSERT INTO AnswerChoices (qid, choice) VALUES ({qid}, '{answer_choice}');
+```
 
 ## `QuestionSets`
 
-### Usage: TODO
+### Usage
 
+This is a table to store our sets of question sets. This is mainly such that if we were to delete a question set, we'd delete it here first. In order to do that, we'd have an easy way to find where the question set id is used and cascade delete everywhere else first.
 
 ### Structure
 
-- **QuestionSetID:** Unique id for this row
-- **QuestionSetName:** (Optional) Name of this question set
+- **qsid:** Unique id for this row
+- **qs_name:** (Optional) Name of this question set
 
-### MySQL Description: TODO AFTER TABLE CREATION
+### MySQL Description
 
 | Field | Type | Null | Key | Default | Extra |
 |:---|:---|:---|:---|:---|:---|
+| `qsid`    | bigint(20) unsigned | NO | PRI | NULL | auto_increment |
+| `qs_name` | tinytext | YES  | | NULL | | |
+
+### Insert Query
+
+```sql
+INSERT INTO QuestionSets (qs_name) VALUES ('{question_set_name}');
+```
 
 ## `QuestionMappings`
 
@@ -60,14 +86,21 @@ This is what determines what questions are in a question set.
 
 ### Structure
 
-- **QuestionMappingID:** Unique id for this row
-- **QuestionSetID:** `QuestionSetID` coming from `QuestionSets`
-- **QuestionID:** `QuestionID` coming from `Questions`
+- **qsid:** `qsid` coming from `QuestionSets`
+- **qid:** `qid` coming from `Questions`
 
-### MySQL Description: TODO AFTER TABLE CREATION
+### MySQL Description
 
 | Field | Type | Null | Key | Default | Extra |
 |:---|:---|:---|:---|:---|:---|
+| `qsid` | bigint(20) unsigned | NO | | NULL | | 
+| `qid`  | bigint(20) unsigned | NO | | NULL | | |
+
+### Insert Query
+
+```sql
+INSERT INTO QuestionMappings (qsid, qid) VALUES ({question_set_id}, {question_id});
+```
 
 ## `MappingSets`
 
@@ -77,32 +110,54 @@ The power of this project is that we can define a specific mapping for an answer
 
 ### Structure
 
-- **MappingSetID:** Unique id for this row
-- **QuestionSetID:** `QuestionSetID` coming from `QuestionSets`
-- **MappingSetName:** (Optional) name of this mapping
+- **msid:** Unique id for this row
+- **qsid:** `qsid` coming from `QuestionSets`
+- **ms_name:** (Optional) name of this mapping
 
-### MySQL Description: TODO AFTER TABLE CREATION
+### MySQL Description
 
 | Field | Type | Null | Key | Default | Extra |
 |:---|:---|:---|:---|:---|:---|
+| `msid`    | bigint(20) unsigned | NO  | PRI | NULL | auto_increment |
+| `qsid`    | bigint(20) unsigned | NO  | | NULL | |
+| `ms_name` | tinytext            | YES | | NULL | | |
+
+### Insert Query
+
+```sql
+INSERT INTO MappingSets (qsid, ms_name) VALUES ({question_set_id}, '{mapping_set_name}');
+```
 
 ## `AnswerMappings`
 
 ### Usage
 
-This is a table that is used to map a given answer to a given vector. The criteria for the map is that all the answers of the same question (found by `QuestionID`) must have the same dimension. Vectors are just a string of comma separate floating or integer numbers. These numbers will always be treated as floating even if stored as integers.
+This is a table that is used to map a given answer to a given vector. The criteria for the map is that all the answers of the same question (found by `qid`) must have the same dimension. Vectors are just a string of comma separate floating or integer numbers. These numbers will always be treated as floating even if stored as integers.
 
 ### Structure
 
-- **MappingSetID:** `MappingSetID` coming from `MappingSets`
-- **QuestionSetID:** `QuestionSetID` coming from `QuestionSets`
-- **AnswerChoiceID:** `AnswerChoiceID` coming from `AnswerChoices`
+- **msid:** `msid` coming from `MappingSets`
+- **qsid:** `qsid` coming from `QuestionSets`
+- **aid:** `aid` coming from `AnswerChoices`
 - **Vector:** Actual vector map for this choice. This is a a list of numbers. For example, a mapping of the vector `[[1 2 0]]` will be stored as the string `"1,2,0"`. 
 
-### MySQL Description: TODO AFTER TABLE CREATION
+### MySQL Description
 
 | Field | Type | Null | Key | Default | Extra |
 |:---|:---|:---|:---|:---|:---|
+| `msid`   | bigint(20) unsigned | NO   | | NULL | |
+| `qsid`   | bigint(20) unsigned | NO   | | NULL | |
+| `aid`    | bigint(20) unsigned | NO   | | NULL | |
+| `vector` | text                | YES  | | NULL | | |
+
+### Insert Query
+
+```sql
+INSERT INTO 
+	AnswerMappings (msid, qsid, aid, vector) 
+VALUES 
+	({mapping_set_id}, {question_set_id}, {answer_id}, '{vector, sring of csv-integers}');
+```
 
 ## `Courses`
 
@@ -112,13 +167,15 @@ This is a read only table for MIT courses. This table will contain about `20some
 
 ### Structure
 
-- **CourseNumber:** The official MIT course number
-- **CourseName:** The official name of the MIT course
+- **cn:** The official MIT course number
+- **course_name:** The official name of the MIT course
 
-### MySQL Description: TODO AFTER TABLE CREATION
+### MySQL Description
 
 | Field | Type | Null | Key | Default | Extra |
 |:---|:---|:---|:---|:---|:---|
+| `cn`          | tinytext | YES  | | NULL | |
+| `course_name` | tinytext | YES  | | NULL | | |
 
 ## `Responses`
 
@@ -128,29 +185,92 @@ This is a table indicating a given response instance. It doesn't contain the res
 
 ### Structure
 
-- **ResponseID:** Unique id for this row
-- **QuestionSetID:** `QuestionSetID` coming from `QuestionSets`
-- **TimeCreated:** Time of when this response was stored in the database
-- **CourseNumber:** (Optional) this is the label for this response. When a response is labeled, we can use it to make our model better. 
+- **rid:** Unique id for this row
+- **qsid:** `qsid` coming from `QuestionSets`
+- **cn:** (Optional) this is the label for this response. When a response is labeled, we can use it to train our model to become better. 
+- **time_created:** Time of when this response was stored in the database
 
-### MySQL Description: TODO AFTER TABLE CREATION
+### MySQL Description
 
 | Field | Type | Null | Key | Default | Extra |
 |:---|:---|:---|:---|:---|:---|
+| `rid` | bigint(20) unsigned | NO | PRI | NULL | auto_increment |
+| `qsid` | bigint(20) unsigned | NO | | NULL | |
+| `cn` | tinytext | YES | | NULL | |
+| `time_created` | datetime(6) | NO | | CURRENT_TIMESTAMP(6) | on update CURRENT_TIMESTAMP(6) | |
+
+### Insert Query
+
+```sql
+INSERT INTO Responses (qsid, cn) VALUES ({question_set_id}, {course_number});
+```
+If the course number is not labeled, use this query instead:
+
+```sql
+INSERT INTO Responses (qsid) VALUES ({question_set_id});
+```
 
 ## `ResponseMappings`
 
 ### Usage
 
-This is the table that shows the choices that were answered for given responses.
+This is the table that shows the choices that were answered for given responses. We can get the question set that this belongs to using the response id and fetch it from `Responses` table.
 
 ### Structure
 
-- **ResponseID:** `ResponseID` coming from `Responses`
-- **QuestionID:** `QuestionID` coming from `Questions`
-- **AnswerChoiceID:** `AnswerChoiceID` coming from `AnswerChoices`. This choice better have the same `QuestionID` in its table as in this row.
+- **rid:** `rid` coming from `Responses`
+- **qid:** `qid` coming from `Questions`
+- **aid:** `aid` coming from `AnswerChoices`. This choice better have the same `qid` in its table as in this row.
 
-### MySQL Description: TODO AFTER TABLE CREATION
+### MySQL Description
 
 | Field | Type | Null | Key | Default | Extra |
 |:---|:---|:---|:---|:---|:---|
+| `rid` | bigint(20) unsigned | NO | | NULL | |
+| `qid` | bigint(20) unsigned | NO | | NULL | |
+| `aid` | bigint(20) unsigned | NO | | NULL | | |
+
+### Insert Query
+
+We'll probably have to insert multiple values here for a given question set response.
+
+```sql
+INSERT INTO 
+	ResponseMappings (rid, qid, aid) 
+VALUES 
+	({response_id}, {question_set_id}, {answer_id});
+```
+
+# Useful Queries
+
+#### All Questions In a Question Set
+
+Get all the questions that are in a given question set based on the question set id `{qsid}`:
+
+```sql
+SELECT Questions.qid, Questions.question 
+FROM 
+	QuestionSetMapping 
+	JOIN Questions ON QuestionSetMapping.qid = Questions.qid 
+WHERE QuestionSetMapping.qsid = {qsid}
+```
+
+#### Number of Labeled Responses
+
+Find the number of labeled responses in the database
+
+```sql
+SELECT COUNT(1) as labeled_responses_count
+FROM Responses
+WHERE cn IS NOT NULL
+```
+
+#### Number of Labeled Responses For Question Set
+
+Find the number of labeled responses in the database for a given question set with question set id `{qsid}`:
+
+```sql
+SELECT COUNT(1) as labeled_responses_count
+FROM Responses
+WHERE cn IS NOT NULL AND qsid = {qsid}
+```
