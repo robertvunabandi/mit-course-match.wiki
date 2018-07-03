@@ -274,3 +274,7 @@ SELECT COUNT(1) as labeled_responses_count
 FROM Responses
 WHERE cn IS NOT NULL AND qsid = {qsid}
 ```
+
+# Graphical Relationships
+
+![table_relationships](table_relationships.png)
