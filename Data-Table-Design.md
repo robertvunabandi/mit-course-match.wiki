@@ -277,4 +277,4 @@ WHERE cn IS NOT NULL AND qsid = {qsid}
 
 # Graphical Relationships
 
-![table_relationships](table_relationships.png)
+![table_relationships](./table_relationships.png)
